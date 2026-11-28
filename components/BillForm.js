@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import MonthPicker from "./MonthPicker";
 
 export default function BillForm({
   values,
@@ -510,12 +511,10 @@ export default function BillForm({
               <label htmlFor="billingMonth" className="block text-xs font-medium text-slate-700">
                 Billing Month / বিল মাস
               </label>
-              <input
+              <MonthPicker
                 id="billingMonth"
-                type="month"
                 value={values.billingMonth}
-                onChange={handleField("billingMonth")}
-                className="mt-1 block min-h-[44px] w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900"
+                onChange={(val) => onChange("billingMonth", val)}
               />
             </div>
 
